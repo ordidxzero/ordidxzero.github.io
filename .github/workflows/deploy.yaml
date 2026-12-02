@@ -14,8 +14,19 @@ jobs:
       - name: Setup hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: "latest"
+          # "latest"는 Hugo 업데이트 때마다 빌드가 깨질 수 있어 로컬 버전에 고정
+          hugo-version: "0.167.0"
           extended: true
+
+      - name: Install Dart Sass
+        # 최신 Hugo의 css.Sass는 PATH에 있는 Dart Sass 바이너리를 필요로 함
+        env:
+          DART_SASS_VERSION: 1.108.2
+        run: |
+          curl -sSLo dart-sass.tar.gz "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -C "${HOME}" -xzf dart-sass.tar.gz
+          rm dart-sass.tar.gz
+          echo "${HOME}/dart-sass" >> "${GITHUB_PATH}"
 
       - name: Build
         # remove --minify tag if you do not need it

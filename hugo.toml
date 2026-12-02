@@ -3,6 +3,10 @@ languageCode = 'ko-kr'
 title = 'Engineering Notes'
 theme = "hugo-book"
 
+[markup.goldmark.extensions.cjk]
+  enable = true
+  escapedSpace = true
+
 [markup.goldmark.renderer]
   unsafe = true
 

@@ -28,4 +28,6 @@ My research focuses on <span class="underline">Efficient On-Device Inference Eng
 
 # Publications
 ---
+<!-- publications:start -->
 <div class="empty-img">{{< image src="/empty.png" alt="Empty" title="Empty" loading="lazy" >}}</div>
+<!-- publications:end -->

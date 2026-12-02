@@ -1,0 +1,41 @@
+name: Update Publications
+on:
+  push:
+    branches: [main]
+    paths:
+      - publications.yaml
+      - scripts/build_publications.py
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git checkout
+        uses: actions/checkout@v4
+        with:
+          # GITHUB_TOKEN으로 push하면 다른 workflow가 트리거되지 않으므로
+          # APP_TOKEN으로 push해서 Hugo Deploy가 다시 돌게 한다
+          token: ${{ secrets.APP_TOKEN }}
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate
+        run: |
+          pip install pyyaml
+          python scripts/build_publications.py
+
+      - name: Commit
+        run: |
+          if git diff --quiet -- content/_index.md content/publications/_index.md; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name ordidxzero
+          git config user.email ordidxzero@gmail.com
+          git add content/_index.md content/publications/_index.md
+          git commit -m "chore: update publications"
+          git push

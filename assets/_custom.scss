@@ -319,6 +319,8 @@ html {
 }
 
 .pub-button {
+    // 테마의 전역 `a { flex: auto }` 때문에 링크 버튼이 남은 폭을 다 차지하지 않도록
+    flex: none;
     display: inline-flex;
     align-items: center;
     gap: 0.3125rem;

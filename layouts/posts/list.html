@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $pager := .Paginate .RegularPagesRecursive.ByDate.Reverse }}
+<div class="post-list">
+  <header class="post-list-head">
+    <h1 class="post-list-title">{{ partial "docs/title" . }}</h1>
+    <p class="post-list-sub">
+      {{- with .Description }}{{ . }} · {{ end -}}
+      <span class="count">{{ $pager.TotalNumberOfElements }}편</span>
+    </p>
+  </header>
+  {{ range $pager.Pages }}
+    {{ partial "post-item" . }}
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "toc-container" }}
+<aside class="book-toc">
+  <div class="book-toc-content">
+    {{ template "toc" . }}
+  </div>
+</aside>
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
+{{ end }}
+
+{{ define "toc" }}
+  {{ partial "docs/taxonomy" . }}
+{{ end }}
+
+{{ define "footer" }}
+  {{ partial "docs/pagination" . }}
+{{ end }}

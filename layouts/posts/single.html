@@ -1,9 +1,32 @@
 {{ define "main" }}
-<article class="markdown book-post">
-  <div class="book-post-content markdown-inner">
+<article class="post-single">
+  <header class="post-single-head">
+    <h1 class="post-single-title">{{ partial "docs/title" . }}</h1>
+
+    {{ with .Date }}<div class="post-single-date">{{ .Format "2006.01.02" }} 작성</div>{{ end }}
+
+    {{ if or .Params.venue .Params.published_date }}
+    <p class="post-item-source">
+      {{- with .Params.venue }}<span>{{ . }}</span>{{ end -}}
+      {{- with .Params.published_date }}<span>{{ time.Format "2006.01.02" . }}</span>{{ end -}}
+    </p>
+    {{ end }}
+
+    {{ with .GetTerms "tags" }}
+    <div class="post-item-tags">
+      {{ range . }}<a class="post-badge post-badge-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <div class="markdown markdown-inner">
     {{- .Content -}}
   </div>
 </article>
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
 {{ end }}
 
 {{ define "toc" }}

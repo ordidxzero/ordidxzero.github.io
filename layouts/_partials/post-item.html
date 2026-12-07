@@ -1,0 +1,28 @@
+<article class="post-item">
+  {{ with .GetTerms "categories" }}
+  <div class="post-item-cats">
+    {{ range . }}<a class="post-badge post-badge-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </div>
+  {{ end }}
+
+  <h2 class="post-item-title">
+    <a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>
+  </h2>
+
+  {{ with or .Description (.Summary | plainify | htmlUnescape) }}
+  <p class="post-item-excerpt">{{ . }}</p>
+  {{ end }}
+
+  {{ if or .Params.venue .Params.published_date }}
+  <p class="post-item-source">
+    {{- with .Params.venue }}<span>{{ . }}</span>{{ end -}}
+    {{- with .Params.published_date }}<span>{{ time.Format "2006.01.02" . }}</span>{{ end -}}
+  </p>
+  {{ end }}
+
+  {{ with .GetTerms "tags" }}
+  <div class="post-item-tags">
+    {{ range . }}<a class="post-badge post-badge-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </div>
+  {{ end }}
+</article>

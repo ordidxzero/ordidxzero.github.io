@@ -2,6 +2,7 @@ baseURL = 'https://yujunheo.me/'
 languageCode = 'ko-kr'
 title = 'Engineering Notes'
 theme = "hugo-book"
+titleCaseStyle = "none"
 
 [markup.goldmark.extensions.cjk]
   enable = true

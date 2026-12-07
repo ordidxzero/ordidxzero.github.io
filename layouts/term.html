@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $pager := .Paginate .Pages.ByDate.Reverse }}
+{{ $isTag := eq .Data.Plural "tags" }}
+<div class="post-list">
+  <header class="post-list-head">
+    <h1 class="post-list-title{{ if not $isTag }} is-cat{{ end }}">
+      {{- if $isTag }}<span class="hash">#</span>{{ end }}{{ .Title -}}
+    </h1>
+    <p class="post-list-sub">
+      {{- if $isTag }}태그{{ else }}카테고리{{ end }} · <span class="count">{{ $pager.TotalNumberOfElements }}편</span>
+    </p>
+  </header>
+  {{ range $pager.Pages }}
+    {{ partial "post-item" . }}
+  {{ end }}
+</div>
+
+{{ partial "docs/pagination" . }}
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
+{{ end }}
+
+{{ define "toc-container" }}
+<aside class="book-toc">
+  <div class="book-toc-content">
+    {{ template "toc" . }}
+  </div>
+</aside>
+{{ end }}
+
+{{ define "toc" }}
+  {{ partial "docs/taxonomy" . }}
+{{ end }}

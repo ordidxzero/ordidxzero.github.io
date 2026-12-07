@@ -1,22 +1,24 @@
-{{ with .Params.title }}
-  <div class="doc-title">{{ . }}</div>
-{{ end }}
-
-{{ if or .Params.date .Params.tags}}
-<div class="doc-metadata">
-{{with .Date }}
-  <div class="doc-date">{{ time.Format "2006년 01월 02일" . }}</div>
-{{ end }}
-{{ with .Params.tags }}
-<nav class="doc-tag-container">
-  <ul class="doc-tag-ul">
-    {{ range . }}
-      <li class="flex align-center">
-        <a href="{{ (printf "/tags/%s/" .) | urlize }}">{{ . }}</a>
-      </li>
-    {{ end }}
-  </ul>
-</nav>
-{{ end }}
-</div>
+{{ if not (or (eq .Type "posts") (eq .Kind "term")) }}
+  {{ with .Params.title }}
+    <div class="doc-title">{{ . }}</div>
+  {{ end }}
+  
+  {{ if or .Params.date .Params.tags}}
+  <div class="doc-metadata">
+  {{with .Date }}
+    <div class="doc-date">{{ time.Format "2006년 01월 02일" . }}</div>
+  {{ end }}
+  {{ with .Params.tags }}
+  <nav class="doc-tag-container">
+    <ul class="doc-tag-ul">
+      {{ range . }}
+        <li class="flex align-center">
+          <a href="{{ (printf "/tags/%s/" .) | urlize }}">{{ . }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </nav>
+  {{ end }}
+  </div>
+  {{ end }}
 {{ end }}
